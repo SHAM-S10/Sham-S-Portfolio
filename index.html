@@ -32,14 +32,18 @@
         <a href="contact.html">Contact</a>
       </div>
 
-      <button class="theme-toggle" aria-label="Toggle theme">☼</button>
+      <button class="theme-toggle" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 4h4m-5.8-7.2A7 7 0 1 1 15.8 14.8C15 15.5 15 16.4 15 17H9c0-.6 0-1.5-.8-2.2Z"/><path d="M12 2V.8M4.93 4.93l-.85-.85m15.84.85.85-.85"/></svg></button>
     </nav>
   </header>
 
   <main>
     <section id="home" class="hero container">
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status-dot"></span> INFORMATION TECHNOLOGIST • DEVELOPER • UI/UX DESIGNER</div>
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="typewriter" aria-hidden="true"><span class="typewriter-text">INFORMATION TECHNOLOGIST</span><span class="typewriter-caret"></span></span>
+          <span class="sr-only">Information Technologist, Developer, UI/UX Designer</span>
+        </div>
         <h1>Building useful digital experiences with <em>code, design & technology.</em></h1>
         <p class="hero-text">
           I'm Sham S, an Information Technologist at Kongunadu College of Engineering and Technology,
@@ -188,7 +192,7 @@
         </div>
 
         <div class="timeline">
-          <article class="timeline-item reveal">
+          <a class="timeline-item reveal" href="certificates/internship-uiux.pdf" target="_blank" rel="noopener noreferrer" aria-label="View UI/UX Design Internship certificate">
             <div class="timeline-date">JUNE 2025</div>
             <div>
               <h3>UI/UX Design Internship</h3>
@@ -199,14 +203,49 @@
                 and visually consistent interfaces.
               </p>
             </div>
-          </article>
+          </a>
         </div>
 
         <div class="certifications reveal">
-          <h3>Certifications</h3>
-          <div class="cert-list">
-            <div>Front End Web Development <span>Infosys Springboard</span></div>
-            <div>Learning the Visual Design <span>KNCET</span></div>
+          <div class="certification-bar" aria-label="Certifications">
+            <div class="certification-label">CERTIFICATIONS</div>
+            <div class="certification-items">
+              <a class="certification-item" href="certificates/infosys-springboard.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Front End Web Development certificate">
+                <span class="certification-icon">01</span>
+                <div>
+                  <strong>Front End Web Development</strong>
+                  <small>Infosys Springboard</small>
+                </div>
+              </a>
+              <a class="certification-item" href="certificates/visual-design.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Learning the Visual Design certificate">
+                <span class="certification-icon">02</span>
+                <div>
+                  <strong>Learning the Visual Design</strong>
+                  <small>KNCET</small>
+                </div>
+              </a>
+              <a class="certification-item" href="certificates/spoken-tutorial.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Spoken Tutorial Tech Course Completion certificate">
+                <span class="certification-icon">03</span>
+                <div>
+                  <strong>Spoken Tutorial Tech Course Completion</strong>
+                  <small>Spoken Tutorial</small>
+                </div>
+              </a>
+              <a class="certification-item" href="certificates/nptel-iot.pdf" target="_blank" rel="noopener noreferrer" aria-label="View NPTEL Introduction to Internet of Things certificate">
+                <span class="certification-icon">04</span>
+                <div>
+                  <strong>NPTEL Course Completion</strong>
+                  <small>Introduction to Internet of Things</small>
+                </div>
+              </a>
+              <a class="certification-item" href="certificates/field-visits.pdf" target="_blank" rel="noopener noreferrer" aria-label="View industrial visit certificates">
+                <span class="certification-icon">05</span>
+                <div>
+                  <strong>Industrial Visit Certificates</strong>
+                  <small>Four company visits</small>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
 

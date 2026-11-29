@@ -8,7 +8,6 @@ const header = document.querySelector(".site-header");
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     body.classList.toggle("light");
-    themeToggle.textContent = body.classList.contains("light") ? "●" : "☼";
   });
 }
 
@@ -82,8 +81,38 @@ if ("IntersectionObserver" in window) {
 }
 
 if (cursorGlow) {
-  window.addEventListener("mousemove", e => {
+  window.addEventListener("pointermove", e => {
     cursorGlow.style.left = `${e.clientX}px`;
     cursorGlow.style.top = `${e.clientY}px`;
+    cursorGlow.classList.add("visible");
   });
+  window.addEventListener("pointerleave", () => cursorGlow.classList.remove("visible"));
+}
+
+const typewriterText = document.querySelector(".typewriter-text");
+if (typewriterText && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const roles = ["INFORMATION TECHNOLOGIST", "DEVELOPER", "UI/UX DESIGNER"];
+  let roleIndex = 0;
+  let characterIndex = roles[roleIndex].length;
+  let deleting = true;
+
+  const updateTypewriter = () => {
+    const role = roles[roleIndex];
+    characterIndex += deleting ? -1 : 1;
+    typewriterText.textContent = role.slice(0, characterIndex);
+
+    let delay = deleting ? 45 : 85;
+    if (deleting && characterIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      delay = 300;
+    } else if (!deleting && characterIndex === role.length) {
+      deleting = true;
+      delay = 1500;
+    }
+
+    window.setTimeout(updateTypewriter, delay);
+  };
+
+  window.setTimeout(updateTypewriter, 1200);
 }
