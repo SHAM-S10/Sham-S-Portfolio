@@ -6,8 +6,14 @@ const cursorGlow = document.querySelector(".cursor-glow");
 const header = document.querySelector(".site-header");
 
 if (themeToggle) {
+  const updateThemeLabel = () => {
+    themeToggle.setAttribute("aria-label", body.classList.contains("light") ? "Switch to dark mode" : "Switch to light mode");
+  };
+
+  updateThemeLabel();
   themeToggle.addEventListener("click", () => {
     body.classList.toggle("light");
+    updateThemeLabel();
   });
 }
 
