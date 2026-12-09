@@ -4,6 +4,25 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const cursorGlow = document.querySelector(".cursor-glow");
 const header = document.querySelector(".site-header");
+const portfolioIntro = document.querySelector(".portfolio-intro");
+
+if (portfolioIntro && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const infinityAnimation = portfolioIntro.querySelector(".portfolio-intro__infinity");
+  if (infinityAnimation) {
+    portfolioIntro.hidden = false;
+    body.classList.add("intro-playing");
+
+    const finishPortfolioIntro = event => {
+      if (event.target !== portfolioIntro || event.animationName !== "portfolio-intro-dismiss") return;
+      portfolioIntro.hidden = true;
+      body.classList.remove("intro-playing");
+      portfolioIntro.removeEventListener("animationend", finishPortfolioIntro);
+    };
+
+    portfolioIntro.addEventListener("animationend", finishPortfolioIntro);
+    window.setTimeout(() => portfolioIntro.classList.add("show-title"), 2400);
+  }
+}
 
 if (themeToggle) {
   const updateThemeLabel = () => {
